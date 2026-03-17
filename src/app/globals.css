@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
+/* ============================================
+   Helios Health — Brand Design Tokens
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary — Amber / Gold (Helios = sun god) */
+  --helios-amber-400: #FBBF24;
+  --helios-amber-500: #F59E0B;
+  --helios-amber-600: #D97706;
+  --helios-amber-700: #B45309;
+
+  /* Secondary — Deep Navy */
+  --helios-navy-900: #0F172A;
+  --helios-navy-800: #1E293B;
+  --helios-navy-700: #334155;
+
+  /* Accent — Warm White */
+  --helios-warm-white: #FEFCE8;
+
+  /* Success — Emerald */
+  --helios-emerald-400: #34D399;
+  --helios-emerald-500: #10B981;
+  --helios-emerald-600: #059669;
+
+  /* Text — Slate Grays */
+  --helios-slate-50: #F8FAFC;
+  --helios-slate-100: #F1F5F9;
+  --helios-slate-200: #E2E8F0;
+  --helios-slate-300: #CBD5E1;
+  --helios-slate-400: #94A3B8;
+  --helios-slate-500: #64748B;
+  --helios-slate-600: #475569;
+  --helios-slate-700: #334155;
+  --helios-slate-800: #1E293B;
+  --helios-slate-900: #0F172A;
+  --helios-slate-950: #020617;
+
+  /* Semantic */
+  --background: #FFFFFF;
+  --foreground: var(--helios-slate-900);
+  --muted: var(--helios-slate-100);
+  --border: var(--helios-slate-200);
 }
+
+/* ============================================
+   Register custom colors with Tailwind v4
+   ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  /* Primary — Amber */
+  --color-amber-400: var(--helios-amber-400);
+  --color-amber-500: var(--helios-amber-500);
+  --color-amber-600: var(--helios-amber-600);
+  --color-amber-700: var(--helios-amber-700);
+
+  /* Secondary — Navy */
+  --color-navy-700: var(--helios-navy-700);
+  --color-navy-800: var(--helios-navy-800);
+  --color-navy-900: var(--helios-navy-900);
+
+  /* Accent */
+  --color-warm-white: var(--helios-warm-white);
+
+  /* Success — Emerald */
+  --color-emerald-400: var(--helios-emerald-400);
+  --color-emerald-500: var(--helios-emerald-500);
+  --color-emerald-600: var(--helios-emerald-600);
+
+  /* Slate */
+  --color-slate-50: var(--helios-slate-50);
+  --color-slate-100: var(--helios-slate-100);
+  --color-slate-200: var(--helios-slate-200);
+  --color-slate-300: var(--helios-slate-300);
+  --color-slate-400: var(--helios-slate-400);
+  --color-slate-500: var(--helios-slate-500);
+  --color-slate-600: var(--helios-slate-600);
+  --color-slate-700: var(--helios-slate-700);
+  --color-slate-800: var(--helios-slate-800);
+  --color-slate-900: var(--helios-slate-900);
+  --color-slate-950: var(--helios-slate-950);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   Base Styles
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ============================================
+   Custom Utility Classes
+   ============================================ */
+
+/* Hero gradient — amber-to-navy sweep */
+.helios-hero-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--helios-amber-500) 0%,
+    var(--helios-amber-600) 30%,
+    var(--helios-navy-800) 70%,
+    var(--helios-navy-900) 100%
+  );
+}
+
+/* Lighter hero gradient for section backgrounds */
+.helios-hero-gradient-light {
+  background: linear-gradient(
+    135deg,
+    var(--helios-warm-white) 0%,
+    #FEF3C7 40%,
+    var(--helios-slate-50) 100%
+  );
+}
+
+/* Card with hover glow effect */
+.helios-card {
+  background: #FFFFFF;
+  border: 1px solid var(--helios-slate-200);
+  border-radius: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.helios-card:hover {
+  border-color: var(--helios-amber-500);
+  box-shadow:
+    0 0 0 1px var(--helios-amber-500),
+    0 4px 24px -4px rgba(245, 158, 11, 0.2),
+    0 12px 40px -8px rgba(15, 23, 42, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Amber glow for CTAs and highlights */
+.helios-glow {
+  box-shadow:
+    0 0 20px rgba(245, 158, 11, 0.3),
+    0 0 60px rgba(245, 158, 11, 0.1);
+}
+
+/* Navy text gradient — for headings */
+.helios-text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--helios-navy-900) 0%,
+    var(--helios-navy-700) 50%,
+    var(--helios-amber-600) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================
+   Animations — Page Transitions
+   ============================================ */
+
+@keyframes helios-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes helios-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes helios-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: helios-fade-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: helios-slide-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: helios-scale-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Staggered children — add to parent, children animate in sequence */
+.stagger-children > * {
+  opacity: 0;
+  animation: helios-fade-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.0s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.5s; }
